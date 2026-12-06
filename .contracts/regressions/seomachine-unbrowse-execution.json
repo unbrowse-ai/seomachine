@@ -1,0 +1,26 @@
+{
+  "claim": "seomachine UnbrowseSEO runs live against local unbrowse-node for SERP, rankings, and keyword ideas",
+  "test": [
+    "python3.12",
+    ".contracts/regressions/check_live_e2e.py"
+  ],
+  "requires": [
+    "seomachine-unbrowse-source"
+  ],
+  "uses_evidence_from": [
+    "seomachine-unbrowse-source"
+  ],
+  "inputs": [
+    "data_sources/modules/**"
+  ],
+  "role": "execution",
+  "against": "83db820e",
+  "verifier_inputs": [
+    ".contracts/regressions/check_live_e2e.py"
+  ],
+  "qualified": {
+    "at": "2026-12-06T14:07:46.969340+00:00",
+    "by": "pre-work",
+    "exit": 1
+  }
+}

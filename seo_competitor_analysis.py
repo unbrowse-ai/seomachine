@@ -17,7 +17,7 @@ load_dotenv('data_sources/config/.env')
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'data_sources', 'modules'))
 
-from dataforseo import DataForSEO
+from unbrowse_client import UnbrowseSEO
 
 
 def load_config():
@@ -47,7 +47,7 @@ def main():
     print(f"COMPETITOR SEO ANALYSIS: {company_name.upper()} VS COMPETITORS")
     print("=" * 90)
 
-    dfs = DataForSEO()
+    dfs = UnbrowseSEO()
 
     bofu_keywords = config.get('bofu_keywords', [])
     mofu_keywords = config.get('mofu_keywords', [])

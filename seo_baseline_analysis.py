@@ -20,7 +20,7 @@ load_dotenv('data_sources/config/.env')
 # Add data_sources to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'data_sources', 'modules'))
 
-from dataforseo import DataForSEO
+from unbrowse_client import UnbrowseSEO
 from google_search_console import GoogleSearchConsole
 
 
@@ -47,7 +47,7 @@ def main():
 
     # Initialize clients
     try:
-        dfs = DataForSEO()
+        dfs = UnbrowseSEO()
         print("✓ DataForSEO connected")
     except Exception as e:
         print(f"✗ DataForSEO error: {e}")
@@ -71,7 +71,7 @@ def main():
         return
 
     # =================================================================
-    # SECTION 1: DataForSEO Rankings
+    # SECTION 1: UnbrowseSEO Rankings
     # =================================================================
     ranking_on_page_1 = []
     ranking_page_2_3 = []

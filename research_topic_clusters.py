@@ -21,7 +21,7 @@ load_dotenv()
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'data_sources'))
 
 from modules.google_search_console import GoogleSearchConsole
-from modules.dataforseo import DataForSEO
+from modules.unbrowse_client import UnbrowseSEO
 
 # Try to import sklearn for clustering (optional)
 try:
@@ -51,7 +51,7 @@ def main():
         return
 
     try:
-        dfs = DataForSEO()
+        dfs = UnbrowseSEO()
         print("   ✓ DataForSEO connected")
         has_dfs = True
     except Exception as e:
@@ -383,7 +383,7 @@ def get_authority_level(score: int) -> str:
 def find_cluster_gaps(
     seed_keyword: str,
     cluster_keywords: List[Dict],
-    dfs: DataForSEO,
+    dfs: UnbrowseSEO,
     limit: int = 20
 ) -> List[Dict]:
     """Find related keywords in this topic that we don't rank for"""

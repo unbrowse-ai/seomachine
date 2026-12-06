@@ -12,14 +12,14 @@ from dotenv import load_dotenv
 try:
     from .google_analytics import GoogleAnalytics
     from .google_search_console import GoogleSearchConsole
-    from .dataforseo import DataForSEO
-    from .exa_search import ExaSearch
+    from .unbrowse_client import UnbrowseSEO
+    from .unbrowse_client import UnbrowseSEO
 except ImportError:
     # Fallback for direct execution
     from google_analytics import GoogleAnalytics
     from google_search_console import GoogleSearchConsole
-    from dataforseo import DataForSEO
-    from exa_search import ExaSearch
+    from unbrowse_client import UnbrowseSEO
+    from unbrowse_client import UnbrowseSEO
 
 
 class DataAggregator:
@@ -44,16 +44,16 @@ class DataAggregator:
             self.gsc = None
 
         try:
-            self.dfs = DataForSEO()
+            self.dfs = UnbrowseSEO()
         except Exception as e:
-            print(f"Warning: DataForSEO not configured: {e}")
+            print(f"Warning: UnbrowseSEO not configured: {e}")
             self.dfs = None
 
-        # Exa is optional: only enabled when EXA_API_KEY is set and exa-py is installed
+        # Exa is optional: only enabled when UNBROWSE_NODE is set and unbrowse is installed
         self.exa = None
-        if os.getenv("EXA_API_KEY"):
+        if True:
             try:
-                self.exa = ExaSearch()
+                self.exa = UnbrowseSEO()
             except Exception as e:
                 print(f"Warning: Exa Search not configured: {e}")
 

@@ -1,0 +1,24 @@
+{
+  "claim": "Zero DataForSEO/Exa modules or refs in seomachine, vendored SDK present, syntax valid, governance present",
+  "test": [
+    "python3",
+    ".contracts/regressions/check_unbrowse_only.py"
+  ],
+  "inputs": [
+    "data_sources/**",
+    "*.py",
+    "tests/**",
+    "AGENTS.md",
+    ".github/workflows/main-source-guard.yml"
+  ],
+  "role": "source",
+  "against": "83db820e",
+  "verifier_inputs": [
+    ".contracts/regressions/check_unbrowse_only.py"
+  ],
+  "qualified": {
+    "at": "2026-12-06T14:07:46.219889+00:00",
+    "by": "pre-work",
+    "exit": 1
+  }
+}

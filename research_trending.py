@@ -19,7 +19,7 @@ load_dotenv()
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'data_sources'))
 
 from modules.google_search_console import GoogleSearchConsole
-from modules.dataforseo import DataForSEO
+from modules.unbrowse_client import UnbrowseSEO
 from modules.search_intent_analyzer import SearchIntentAnalyzer
 
 
@@ -41,7 +41,7 @@ def main():
         return
 
     try:
-        dfs = DataForSEO()
+        dfs = UnbrowseSEO()
         print("   ✓ DataForSEO connected")
         has_dfs = True
     except Exception as e:

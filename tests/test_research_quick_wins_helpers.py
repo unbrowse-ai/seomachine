@@ -16,8 +16,8 @@ def load_research_quick_wins_module():
 
     google_search_console = types.ModuleType("modules.google_search_console")
     google_search_console.GoogleSearchConsole = object
-    dataforseo = types.ModuleType("modules.dataforseo")
-    dataforseo.DataForSEO = object
+    dataforseo = types.ModuleType("modules.unbrowse_client")
+    dataforseo.UnbrowseSEO = object
     google_analytics = types.ModuleType("modules.google_analytics")
     google_analytics.GoogleAnalytics = object
     opportunity_scorer = types.ModuleType("modules.opportunity_scorer")
@@ -30,7 +30,7 @@ def load_research_quick_wins_module():
         "dotenv": fake_dotenv,
         "modules": modules_pkg,
         "modules.google_search_console": google_search_console,
-        "modules.dataforseo": dataforseo,
+        "modules.unbrowse_client": dataforseo,
         "modules.google_analytics": google_analytics,
         "modules.opportunity_scorer": opportunity_scorer,
         "modules.search_intent_analyzer": search_intent,

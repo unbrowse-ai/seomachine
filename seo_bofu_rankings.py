@@ -16,7 +16,7 @@ load_dotenv('data_sources/config/.env')
 
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'data_sources', 'modules'))
 
-from dataforseo import DataForSEO
+from unbrowse_client import UnbrowseSEO
 from google_search_console import GoogleSearchConsole
 
 
@@ -40,7 +40,7 @@ def main():
     print("=" * 80)
 
     # Initialize
-    dfs = DataForSEO()
+    dfs = UnbrowseSEO()
     gsc = GoogleSearchConsole()
 
     # CRITICAL BOFU Keywords from config

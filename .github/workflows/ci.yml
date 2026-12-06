@@ -1,0 +1,26 @@
+name: ci
+
+on:
+  pull_request:
+    branches: [staging, main, "release/**"]
+
+concurrency:
+  group: ci-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  ci:
+    name: ci
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Check Unbrowse-only contract
+        run: python3 .contracts/regressions/check_unbrowse_only.py
+      - name: Run unit tests
+        run: python3 -m unittest tests/test_unbrowse_client.py tests/test_research_quick_wins_helpers.py -v

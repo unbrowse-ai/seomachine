@@ -22,7 +22,7 @@ load_dotenv()
 # Add data_sources to path
 sys.path.insert(0, os.path.join(os.path.dirname(__file__), 'data_sources'))
 
-from modules.dataforseo import DataForSEO
+from modules.unbrowse_client import UnbrowseSEO
 from modules.search_intent_analyzer import SearchIntentAnalyzer
 from modules.content_length_comparator import ContentLengthComparator
 
@@ -46,7 +46,7 @@ def main():
     # Initialize
     print("\n1. Initializing analysis tools...")
     try:
-        dfs = DataForSEO()
+        dfs = UnbrowseSEO()
         print("   ✓ DataForSEO connected")
     except Exception as e:
         print(f"   ✗ DataForSEO Error: {e}")

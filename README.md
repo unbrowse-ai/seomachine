@@ -1,3 +1,5 @@
+> **Fork of [TheCraigHewitt/seomachine](https://github.com/TheCraigHewitt/seomachine) (MIT).** Not affiliated with the original authors. All DataForSEO and Exa AI Search internals and API keys have been removed — SERP, keyword discovery, domain, and web search run exclusively against a local [Unbrowse](https://unbrowse.ai) node (`http://127.0.0.1:7788`) via the vendored zero-dependency `unbrowse` Python SDK (`data_sources/modules/unbrowse_client.py`).
+
 # SEO Machine
 
 [![Featured in Awesome Open-Source SEO](https://img.shields.io/badge/Featured_in-Awesome_Open--Source_SEO-7c3aed?style=for-the-badge)](https://github.com/ZensInk/awesome-open-source-seo)
